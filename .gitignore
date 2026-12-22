@@ -1,0 +1,42 @@
+
+# Maven build files
+target/
+
+# Eclipse IDE
+.classpath
+.project
+.settings/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Java compiled files
+*.class
+
+# Log files
+logs/
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Test execution temporary files
+*.jtl
+
+# Local environment files and secrets
+.env
+.env.*
+
+# Generated test reports
+test-output/
