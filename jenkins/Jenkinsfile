@@ -1,0 +1,49 @@
+
+pipeline {
+    agent any
+
+    tools {
+        jdk 'jdk-21.0.12.1'
+        maven 'apache-maven-3.9.16'
+    }
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build Project') {
+            steps {
+                bat 'mvn clean compile'
+            }
+        }
+
+        stage('Run Automation Tests') {
+            steps {
+                bat 'mvn clean test -Pregression'
+            }
+        }
+
+        stage('Publish TestNG Report') {
+            steps {
+                junit 'target/surefire-reports/*.xml'
+            }
+        }
+
+        stage('Archive Artifacts') {
+            steps {
+                archiveArtifacts artifacts: 'target/surefire-reports/**',
+                                 allowEmptyArchive: true
+            }
+        }
+    }
+
+    post {
+        always {
+            cleanWs()
+        }
+    }
+}
