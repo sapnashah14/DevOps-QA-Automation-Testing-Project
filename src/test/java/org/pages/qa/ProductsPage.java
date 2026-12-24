@@ -105,9 +105,9 @@ public class ProductsPage {
 	}
 
 	public void viewCartClick() {
-		viewCart.click();
+	    viewCart.click();
 	}
-
+	
 	public void searchNavClick() {
 		searchNav.click();
 	}

@@ -3,6 +3,7 @@ package org.Hooks.qa;
 import java.io.IOException;
 import org.utility.qa.ScreenshotUtility;
 import org.base.qa.TestBase;
+
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
 import io.cucumber.java.After;
@@ -15,8 +16,8 @@ public class Hooks extends TestBase{
 
 	@Before
 	public void setup() {
-		launching();
-		System.out.println("Browser launched");
+	    launching();
+	    System.out.println("Browser launched");
 	}
 
 	@After

@@ -41,6 +41,9 @@ public class ProductSearchTest extends TestBase {
 			throws InterruptedException, TimeoutException {
 
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		
+		System.out.println("Current URL: " + driver.getCurrentUrl());
+		System.out.println("Page title: " + driver.getTitle());
 
 		pp.searchNavClick();
 
