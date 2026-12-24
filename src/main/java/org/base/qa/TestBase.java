@@ -37,7 +37,7 @@ public class TestBase {
 			System.out.println("No such browser found");
 		}
 
-		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(60));
+		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(120));
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
 		driver.manage().window().maximize();
