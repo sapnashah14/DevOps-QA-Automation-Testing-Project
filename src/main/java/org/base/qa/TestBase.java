@@ -8,6 +8,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.utility.qa.GoogleAdPage;
+
 
 public class TestBase {
 
@@ -35,10 +37,14 @@ public class TestBase {
 			System.out.println("No such browser found");
 		}
 
-		driver.get(url);
-		driver.manage().window().maximize();
-		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(20));
+		driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(60));
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+		driver.manage().window().maximize();
+		driver.get(url);
+		
+		GoogleAdPage adPage = new GoogleAdPage(driver);
+		adPage.handleAd();
 
 	}
 }
