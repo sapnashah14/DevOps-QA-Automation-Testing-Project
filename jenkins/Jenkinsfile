@@ -30,7 +30,9 @@ pipeline {
 
                     echo All required files found.
 
-                    C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -v
+                    call C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -v
+
+                    if errorlevel 1 exit /b 1
                 '''
             }
         }
@@ -46,7 +48,9 @@ pipeline {
 
                     if exist reports\\functional_results.jtl del /q reports\\functional_results.jtl
 
-                    C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -n -t "JMeter\\Functional_get_post.jmx" -l "reports\\functional_results.jtl"
+                    call C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -n -t "JMeter\\Functional_get_post.jmx" -l "reports\\functional_results.jtl"
+
+                    if errorlevel 1 exit /b 1
                 '''
             }
         }
@@ -56,21 +60,31 @@ pipeline {
                 bat '''
                     @echo off
 
+                    if not exist reports mkdir reports
+
                     if exist reports\\baseline_results.jtl del /q reports\\baseline_results.jtl
                     if exist reports\\load_results.jtl del /q reports\\load_results.jtl
                     if exist reports\\spike_results.jtl del /q reports\\spike_results.jtl
 
-                    C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -n -t "JMeter\\01_Baseline_Test.jmx" -l "reports\\baseline_results.jtl"
+                    echo ===== RUNNING BASELINE TEST =====
+
+                    call C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -n -t "JMeter\\01_Baseline_Test.jmx" -l "reports\\baseline_results.jtl"
 
                     if errorlevel 1 exit /b 1
 
-                    C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -n -t "JMeter\\02_load_test.jmx" -l "reports\\load_results.jtl"
+                    echo ===== RUNNING LOAD TEST =====
+
+                    call C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -n -t "JMeter\\02_load_test.jmx" -l "reports\\load_results.jtl"
 
                     if errorlevel 1 exit /b 1
 
-                    C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -n -t "JMeter\\03_Spike_Test.jmx" -l "reports\\spike_results.jtl"
+                    echo ===== RUNNING SPIKE TEST =====
+
+                    call C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -n -t "JMeter\\03_Spike_Test.jmx" -l "reports\\spike_results.jtl"
 
                     if errorlevel 1 exit /b 1
+
+                    echo ===== ALL PERFORMANCE TESTS COMPLETED =====
                 '''
             }
         }
@@ -85,21 +99,31 @@ pipeline {
                     if exist reports\\load-html rmdir /s /q reports\\load-html
                     if exist reports\\spike-html rmdir /s /q reports\\spike-html
 
-                    C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -g reports\\functional_results.jtl -o reports\\functional-html
+                    echo ===== GENERATING FUNCTIONAL REPORT =====
+
+                    call C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -g reports\\functional_results.jtl -o reports\\functional-html
 
                     if errorlevel 1 exit /b 1
 
-                    C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -g reports\\baseline_results.jtl -o reports\\baseline-html
+                    echo ===== GENERATING BASELINE REPORT =====
+
+                    call C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -g reports\\baseline_results.jtl -o reports\\baseline-html
 
                     if errorlevel 1 exit /b 1
 
-                    C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -g reports\\load_results.jtl -o reports\\load-html
+                    echo ===== GENERATING LOAD REPORT =====
+
+                    call C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -g reports\\load_results.jtl -o reports\\load-html
 
                     if errorlevel 1 exit /b 1
 
-                    C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -g reports\\spike_results.jtl -o reports\\spike-html
+                    echo ===== GENERATING SPIKE REPORT =====
+
+                    call C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -g reports\\spike_results.jtl -o reports\\spike-html
 
                     if errorlevel 1 exit /b 1
+
+                    echo ===== ALL REPORTS GENERATED =====
                 '''
 
                 junit 'target/surefire-reports/*.xml'
