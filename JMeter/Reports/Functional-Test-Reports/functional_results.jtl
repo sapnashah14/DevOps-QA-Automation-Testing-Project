@@ -4,3 +4,8 @@ timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success
 1798178974191,440,HTTP Get Product Edge Case Request,404,Not Found,Functional_API_Testing 1-1,text,false,,1101,128,1,1,https://dummyjson.com/products/0,440,0,0
 1798178974633,550,HTTP Post ADD Product Request,201,Created,Functional_API_Testing 1-1,text,true,,1171,317,1,1,https://dummyjson.com/products/add,550,0,0
 1798178975184,430,POST_Negative_Test,400,Bad Request,Functional_API_Testing 1-1,text,false,,1141,226,1,1,https://dummyjson.com/products/adds,430,0,0
+1798229490884,998,HTTP Get Product Postive Request,200,OK,Functional_API_Testing 1-1,text,true,,2598,128,1,1,https://dummyjson.com/products/1,996,0,846
+1798229491900,324,HTTP Get Product Negative Request,404,Not Found,Functional_API_Testing 1-1,text,false,,1100,131,1,1,https://dummyjson.com/products/9999,324,0,0
+1798229492228,321,HTTP Get Product Edge Case Request,404,Not Found,Functional_API_Testing 1-1,text,false,,1094,128,1,1,https://dummyjson.com/products/0,321,0,0
+1798229492552,336,HTTP Post ADD Product Request,201,Created,Functional_API_Testing 1-1,text,true,,1170,317,1,1,https://dummyjson.com/products/add,335,0,0
+1798229492890,326,POST_Negative_Test,400,Bad Request,Functional_API_Testing 1-1,text,false,,1150,226,1,1,https://dummyjson.com/products/adds,326,0,0
