@@ -40,3 +40,6 @@ desktop.ini
 
 # Generated test reports
 test-output/
+
+!JMeter/Reports/
+!JMeter/Reports/**/*.jtl

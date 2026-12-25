@@ -1,0 +1,6 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1798178972363,1377,HTTP Get Product Postive Request,200,OK,Functional_API_Testing 1-1,text,true,,2599,128,1,1,https://dummyjson.com/products/1,1375,0,902
+1798178973760,426,HTTP Get Product Negative Request,404,Not Found,Functional_API_Testing 1-1,text,false,,1100,131,1,1,https://dummyjson.com/products/9999,426,0,0
+1798178974191,440,HTTP Get Product Edge Case Request,404,Not Found,Functional_API_Testing 1-1,text,false,,1101,128,1,1,https://dummyjson.com/products/0,440,0,0
+1798178974633,550,HTTP Post ADD Product Request,201,Created,Functional_API_Testing 1-1,text,true,,1171,317,1,1,https://dummyjson.com/products/add,550,0,0
+1798178975184,430,POST_Negative_Test,400,Bad Request,Functional_API_Testing 1-1,text,false,,1141,226,1,1,https://dummyjson.com/products/adds,430,0,0
