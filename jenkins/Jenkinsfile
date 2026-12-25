@@ -9,33 +9,106 @@ pipeline {
 
     stages {
 
-        stage('Checkout Code') {
+        stage('Checkout') {
             steps {
                 checkout scm
             }
         }
 
-        stage('Build Project') {
+        stage('Validate Test Plan') {
             steps {
-                bat 'mvn clean compile'
+                bat '''
+                    @echo off
+
+                    if not exist "JMeter\\Functional_get_post.jmx" exit /b 1
+                    if not exist "JMeter\\01_Baseline_Test.jmx" exit /b 1
+                    if not exist "JMeter\\02_load_test.jmx" exit /b 1
+                    if not exist "JMeter\\03_Spike_Test.jmx" exit /b 1
+                    if not exist "data\\products.csv" exit /b 1
+
+                    if not exist "C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat" exit /b 1
+
+                    echo All required files found.
+
+                    C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -v
+                '''
             }
         }
 
-        stage('Run Automation Tests') {
+        stage('Functional Test') {
             steps {
                 bat 'mvn clean test -Pregression'
+
+                bat '''
+                    @echo off
+
+                    if not exist reports mkdir reports
+
+                    if exist reports\\functional_results.jtl del /q reports\\functional_results.jtl
+
+                    C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -n -t "JMeter\\Functional_get_post.jmx" -l "reports\\functional_results.jtl"
+                '''
             }
         }
 
-        stage('Publish TestNG Report') {
+        stage('Performance Test') {
             steps {
+                bat '''
+                    @echo off
+
+                    if exist reports\\baseline_results.jtl del /q reports\\baseline_results.jtl
+                    if exist reports\\load_results.jtl del /q reports\\load_results.jtl
+                    if exist reports\\spike_results.jtl del /q reports\\spike_results.jtl
+
+                    C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -n -t "JMeter\\01_Baseline_Test.jmx" -l "reports\\baseline_results.jtl"
+
+                    if errorlevel 1 exit /b 1
+
+                    C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -n -t "JMeter\\02_load_test.jmx" -l "reports\\load_results.jtl"
+
+                    if errorlevel 1 exit /b 1
+
+                    C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -n -t "JMeter\\03_Spike_Test.jmx" -l "reports\\spike_results.jtl"
+
+                    if errorlevel 1 exit /b 1
+                '''
+            }
+        }
+
+        stage('Generate Report') {
+            steps {
+                bat '''
+                    @echo off
+
+                    if exist reports\\functional-html rmdir /s /q reports\\functional-html
+                    if exist reports\\baseline-html rmdir /s /q reports\\baseline-html
+                    if exist reports\\load-html rmdir /s /q reports\\load-html
+                    if exist reports\\spike-html rmdir /s /q reports\\spike-html
+
+                    C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -g reports\\functional_results.jtl -o reports\\functional-html
+
+                    if errorlevel 1 exit /b 1
+
+                    C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -g reports\\baseline_results.jtl -o reports\\baseline-html
+
+                    if errorlevel 1 exit /b 1
+
+                    C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -g reports\\load_results.jtl -o reports\\load-html
+
+                    if errorlevel 1 exit /b 1
+
+                    C:\\JMeter\\apache-jmeter-5.6.3\\apache-jmeter-5.6.3\\bin\\jmeter.bat -g reports\\spike_results.jtl -o reports\\spike-html
+
+                    if errorlevel 1 exit /b 1
+                '''
+
                 junit 'target/surefire-reports/*.xml'
             }
         }
 
         stage('Archive Artifacts') {
             steps {
-                archiveArtifacts artifacts: 'target/surefire-reports/**',
+                archiveArtifacts artifacts: 'target/surefire-reports/**,reports/**',
                                  allowEmptyArchive: false
             }
         }
